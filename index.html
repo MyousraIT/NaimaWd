@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة زفاف H &amp; N</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, formal, quiet — a Gulf wedding card, few hues, lots of air.
+   IDEA: a sage paper envelope with a wax seal that opens to reveal a card, then unfolds into pages.
+   PICTURE: photographed envelope (closed → open with calla-lily liner), gold logo in a hairline frame; then an arch card that tilts.
+   COLOUR and TYPE: ivory paper, sage/olive, champagne-gold hairlines; Aref Ruqaa for names, Amiri for headings, Plex Arabic body.
+   LAYOUT: one narrow centred column like a folded card, each page a full band with its own texture. */
+:root{color-scheme:light;--bg:#f4f1ea;--paper:#fbf9f4;--ink:#2f3624;--soft:#6b725c;--sage:#7d8a68;--olive:#3f4a2e;--gold:#a88b57;--line:#d9d0bd}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#f4f1ea}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--olive);text-wrap:balance}
+.band{padding:clamp(56px,9vw,96px) max(6vw,18px);position:relative;text-align:center}
+.wrap{max-width:560px;margin:auto;position:relative}
+.orn{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);margin:14px auto 26px;max-width:220px}.orn::before,.orn::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
+.rv{opacity:0;transform:perspective(900px) rotateX(22deg) translateY(40px);transform-origin:50% 100%;transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ ENVELOPE INTRO ============ -->
+<style>
+#intro{position:fixed;inset:0;z-index:50;overflow:hidden;display:grid;place-items:center;background:#f7f4ee url(img/lace.jpg) center/600px;transition:opacity 1.1s ease .2s,visibility 0s 1.4s}
+#intro::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.55),rgba(255,255,255,.15))}
+#intro.gone{opacity:0;visibility:hidden}
+#intro.fade{opacity:0;transition:opacity 1s ease}
+.arch.fly{position:fixed;margin:0;z-index:60;transform-origin:0 0;pointer-events:none;will-change:transform,clip-path}
+.corner{position:absolute;pointer-events:none;z-index:1}
+.c-tl{top:2svh;left:0;width:min(30vw,170px)}
+.c-br{bottom:0;right:0;width:min(34vw,200px)}
+.stage{position:relative;z-index:2;display:grid;justify-items:center;text-align:center;padding:16px}
+.frame{position:relative;width:min(34vw,150px);aspect-ratio:.86;display:grid;place-items:center}
+.frame svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.frame>img:not(.sp){height:calc(min(34vw,150px)*.95);width:auto;position:relative;filter:drop-shadow(0 6px 8px rgba(110,80,30,.3))}
+.frame .sp{position:absolute;height:auto;width:62%;right:-38%;bottom:-6%;transform:scaleX(-1) rotate(-12deg)}
+.itl{font:700 clamp(30px,8vw,40px)/1.3 "Aref Ruqaa",serif;color:#566238;margin:min(2.4svh,18px) 0 min(1.4svh,10px)}
+.envw{perspective:1000px}
+.envbtn{all:unset;cursor:pointer;display:block;position:relative;width:min(76vw,320px,36svh*.95);aspect-ratio:338/416;transform:rotateX(10deg);transform-style:preserve-3d;animation:bob 5s ease-in-out infinite;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.envbtn:focus-visible{outline:2px solid #a88b57;outline-offset:6px;border-radius:8px}
+@keyframes bob{50%{translate:0 -8px}}
+.envbtn>img{position:absolute;bottom:0;display:block;filter:drop-shadow(0 26px 22px rgba(50,60,30,.35))}
+.e-closed{width:103%;left:-1.5%;transition:opacity .5s ease .15s,transform .6s ease}
+.e-open{width:100%;left:0;opacity:0;transform:scaleY(.62);transform-origin:50% 100%;transition:opacity .35s ease .2s,transform .7s cubic-bezier(.3,1.4,.5,1) .2s}
+.tap{display:grid;justify-items:center;gap:4px;margin-top:min(2.4svh,20px);color:#6f7a4e;font:400 19px Amiri,serif;transition:opacity .4s}
+.tap svg{width:30px;height:30px;animation:tapb 1.6s ease-in-out infinite}
+@keyframes tapb{50%{transform:translateY(-5px) scale(.94)}}
+#intro.open .envbtn{transform:rotateX(0) translateY(4%);animation:none}
+#intro.open .e-closed{opacity:0;transform:scale(.98)}
+#intro.open .e-open{opacity:1;transform:none}
+#intro.open .tap{opacity:0}
+@media (max-height:700px){.frame{width:100px}.frame>img:not(.sp){height:92px}.itl{font-size:26px;margin:6px 0}}
+</style>
+<div id="intro" role="dialog" aria-label="افتح الدعوة">
+  <img class="corner c-tl" src="img/sprig.png" alt="">
+  <img class="corner c-br" src="img/bloom.png" alt="">
+  <div class="stage">
+    <div class="frame">
+      <svg viewBox="0 0 86 100" aria-hidden="true"><polygon points="18,4 68,2 84,38 76,86 36,98 4,70 2,30" fill="none" stroke="#b8975a" stroke-width=".7"/><polygon points="22,8 64,6 79,40 72,82 38,93 9,68 7,33" fill="none" stroke="#b8975a" stroke-width=".35" opacity=".7"/></svg>
+      <img src="img/logo-gold.png" alt="شعار H &amp; N">
+      <img class="sp" src="img/sprig.png" alt="">
+    </div>
+    <div class="itl">دعوة زفاف</div>
+    <div class="envw">
+      <button class="envbtn" id="env" type="button" aria-label="اضغطي على الظرف لفتح الدعوة">
+        <img class="e-open" src="img/env-open.png" alt="">
+        <img class="e-closed" src="img/env-closed.png" alt="">
+      </button>
+    </div>
+    <div class="tap" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.8-2.4L4 15.4a1.5 1.5 0 0 1 2.3-1.9L9 16V11"/><path d="M7 3.5 6 2.5M14 3.5l1-1M10.5 2V1"/></svg>
+      اضغطي على الظرف
+    </div>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{min-height:100svh;display:grid;place-items:center;background:#f6f3ec url(img/lace.jpg) center/600px;padding-block:40px;overflow:hidden}
+.tilt{perspective:1100px;width:min(88vw,420px)}
+.arch{position:relative;aspect-ratio:3/4;background:#f3f1eb url(img/arch.jpg) center/cover;border-radius:6px;transform-style:preserve-3d;transition:transform .4s ease-out;box-shadow:0 50px 80px -30px rgba(50,55,35,.45),0 12px 24px rgba(50,55,35,.15);display:grid;place-content:center;padding:18% 22% 14%;color:#2f3624}
+.arch>*{transform:translateZ(50px)}
+.arch .bism{font:400 15px Amiri,serif;color:#6b725c}
+.arch .lead{font:400 14px/1.7 "IBM Plex Sans Arabic",sans-serif;color:#6b725c;margin:10px 0 2px}
+.mark{margin:6px auto 0;display:grid;justify-items:center}
+.mark img{height:clamp(150px,42vw,210px);width:auto;filter:drop-shadow(0 10px 10px rgba(90,65,20,.35));animation:shine 6s ease-in-out infinite}
+@keyframes shine{50%{filter:drop-shadow(0 14px 14px rgba(90,65,20,.45)) brightness(1.08)}}
+.mark b{font:500 22px/1 "Cormorant Garamond",serif;letter-spacing:.18em;margin-top:8px;background:linear-gradient(100deg,#8a6526,#e9cf8f 45%,#a5823f 70%,#f1dca4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.arch .date{font:500 14px/1.6 "IBM Plex Sans Arabic",sans-serif;color:#3f4a2e;border-block:1px solid #c9bc9c;padding:6px 0;margin-top:10px}
+.scrolld{margin-top:28px;font-size:13px;color:var(--soft)}
+.sample{font-size:13px;color:var(--soft);margin-top:8px}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div class="tilt rv"><div class="arch" id="arch">
+      <div class="bism">بسم الله الرحمن الرحيم</div>
+      <div class="lead">بكل حب، نتشرّف بدعوتكم لحضور حفل زفاف</div>
+      <div class="mark"><img src="img/logo-gold.png" alt="شعار H &amp; N"></div>
+      <div class="date">الجمعة ٢٢ جانفي ٢٠٢٧<br>الساعة ٨:٠٠ مساءً</div>
+    </div></div>
+    <p class="sample">البرنامج والملاحظات نماذج تتعدّل حسب العرس</p>
+    <div class="scrolld">↓ مرّري للأسفل</div>
+  </div>
+</section>
+
+<!-- ============ COUNTDOWN ============ -->
+<style>
+.cd{background:#2a2a27 url(img/rings.jpg) center/cover;min-height:clamp(660px,56.25vw,900px);overflow:hidden;color:#efe7d3}
+.cd video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.cd::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(14,14,12,.62),rgba(14,14,12,.28) 50%,rgba(14,14,12,0) 70%)}
+.cd .wrap{z-index:2}
+@media(max-width:700px){.cd{background:#4b4c46}.cd video{top:auto;height:450px;object-position:20% 60%}
+.cd::before{bottom:auto;top:calc(100% - 450px);height:140px;background:linear-gradient(#4b4c46,rgba(75,76,70,0))}}
+.cd h2{background:linear-gradient(100deg,#b8914c,#f3e2ad 45%,#c49b55 75%,#f0dba0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cd .orn{color:#d5b46f}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.5vw,16px);perspective:800px;direction:ltr}
+.tile{background:rgba(24,24,21,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(213,180,111,.55);border-radius:10px;padding:16px 4px 10px;box-shadow:0 20px 30px -16px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,240,200,.18);transform:rotateX(12deg);transform-origin:50% 100%}
+.tile b{display:block;font:500 clamp(30px,8vw,46px)/1.05 "Cormorant Garamond",serif;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fbeec4,#dcb86e 55%,#a9803d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile span{font-size:13px;color:rgba(239,231,211,.82);direction:rtl;display:block;margin-top:6px}
+.cd p{margin:22px 0 0;color:#e9dfc4;font:400 19px Amiri,serif;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+</style>
+<section class="band cd" id="countdown">
+  <video autoplay muted loop playsinline preload="metadata" poster="img/rings.jpg" aria-hidden="true"><source src="img/rings.mp4" type="video/mp4"></video>
+  <div class="wrap rv">
+    <h2>العدّ التنازلي</h2>
+    <div class="orn">✦</div>
+    <div class="tiles" id="tiles">
+      <div class="tile"><b id="cs">00</b><span>ثانية</span></div>
+      <div class="tile"><b id="cm">00</b><span>دقيقة</span></div>
+      <div class="tile"><b id="ch">00</b><span>ساعة</span></div>
+      <div class="tile"><b id="cdd">000</b><span>يوم</span></div>
+    </div>
+    <p id="cmsg">على أجمل ليلة في عمرنا</p>
+  </div>
+</section>
+
+<!-- ============ PROGRAM ============ -->
+<style>
+.prog{background:#f6f3ec url(img/lace.jpg) center/600px}
+.prog h2{color:#3f4a2e}
+.prog .tl time{color:#a88b57;font-weight:500}
+.prog .tl h3{color:#3f4a2e}
+.prog .tl p{color:#6f7d58}
+.prog .tl i{border-color:#a88b57;background:#fbf9f4}
+.prog .tl::before{background:#a88b57;opacity:.6}
+.prog .tl::before{display:none}
+.tl{list-style:none;margin:0;padding:0;text-align:start;position:relative}
+.tl::before{content:"";position:absolute;inset-block:10px;inset-inline-start:94px;width:1px;background:var(--gold);opacity:.5}
+.tl li{display:grid;grid-template-columns:82px 24px 1fr;gap:0;align-items:start;padding:12px 0}
+.tl time{font:500 22px/1.3 "Cormorant Garamond",serif;color:var(--olive);white-space:nowrap;text-align:end;padding-inline-end:10px;direction:ltr}
+.tl i{width:11px;height:11px;margin:9px auto 0;border-radius:50%;background:var(--paper);border:2px solid var(--sage);position:relative}
+.tl h3{margin:0;font:700 20px/1.4 Amiri,serif;color:var(--ink)}.tl p{margin:0;color:var(--soft);font-size:15px}
+</style>
+<section class="band prog" id="program">
+  <div class="wrap rv">
+    <h2>برنامج الحفل</h2>
+    <div class="orn">✦</div>
+    <ol class="tl">
+      <li><time>8:00 PM</time><i></i><div><h3>استقبال الضيوف</h3><p>القهوة العربية والتمر والبخور على الوصول.</p></div></li>
+      <li><time>9:30 PM</time><i></i><div><h3>الزفّة</h3><p>دخول العروس على الكوشة.</p></div></li>
+      <li><time>10:00 PM</time><i></i><div><h3>دخول المعرس</h3><p>تبريكات ولحظات التصوير العائلي.</p></div></li>
+      <li><time>10:45 PM</time><i></i><div><h3>العشاء</h3><p>يُقدَّم في القاعة الرئيسية.</p></div></li>
+      <li><time>12:00 AM</time><i></i><div><h3>قطع الكيك والختام</h3><p>شاكرين حضوركم ومشاركتكم فرحتنا.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ VENUE ============ -->
+<style>
+.venue{background:#f6f3ec url(img/lace.jpg) center/600px}
+.vcard{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/4.4;background:#cbbfa6 url(img/hall.jpg) center top/cover no-repeat;box-shadow:0 40px 60px -30px rgba(40,45,25,.55);transform:perspective(900px) rotateY(-6deg) rotateX(4deg);margin-bottom:26px}
+.vcard div{position:absolute;inset:auto 0 0;padding:20px 22px;background:#3f4a2e;color:#f4f1ea;text-align:start;border-top:1px solid #a88b57}
+.vcard h3{color:#e3cb92}
+.vcard h3{margin:0;font:700 26px/1.2 Amiri,serif}.vcard p{margin:2px 0 0;font-size:15px;opacity:.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:40px;border:1px solid var(--olive);background:var(--olive);color:var(--paper);font:500 16px "IBM Plex Sans Arabic",sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -8px rgba(40,45,25,.5)}.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--olive)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+</style>
+<section class="band venue" id="venue">
+  <div class="wrap rv">
+    <h2>المكان</h2>
+    <div class="orn">✦</div>
+    <div class="vcard" role="img" aria-label="صورة قاعة الحفلات L'Olivier"><div><h3>قاعة الحفلات <span dir="ltr">L'Olivier</span></h3><p>القبة، الجزائر العاصمة</p></div></div>
+    <div class="row">
+      <a class="btn" href="https://maps.app.goo.gl/Y8QCEgeSZi6fbbJLA" target="_blank" rel="noopener">فتح الموقع على الخريطة</a>
+      <button class="btn ghost" id="cal" type="button">نسخ الموعد</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DRESS CODE & NOTES ============ -->
+<style>
+.dress{background:#f6f3ec url(img/lace.jpg) center/600px}
+.dress h2{color:#3f4a2e}
+.glass{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:center;text-align:start}
+.gimg{aspect-ratio:3/5;border-radius:200px 200px 8px 8px;background:url(img/glass.jpg) center/cover;box-shadow:0 30px 50px -24px rgba(40,45,25,.55);transform:perspective(800px) rotateY(10deg)}
+.sw{display:flex;gap:10px;margin:14px 0 8px}.sw i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 6px 10px -4px rgba(0,0,0,.3)}
+.glass h3{font:700 24px/1.3 Amiri,serif;margin:0;color:#a88b57}.glass p{margin:4px 0;color:#4f5c38;font-size:16px}
+.notes{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:10px;text-align:start}
+.notes li{padding:12px 4px;font-size:16px;color:#3f4a2e;border-bottom:1px solid rgba(168,139,87,.45)}.notes li:last-child{border-bottom:0}
+.notes li::before{content:"✦";color:#a88b57;margin-inline-end:10px}
+@media(max-width:420px){.glass{grid-template-columns:1fr}.gimg{max-width:220px;margin:auto;width:100%}}
+</style>
+<section class="band dress" id="dress">
+  <div class="wrap rv">
+    <h2>اللبس والملاحظات</h2>
+    <div class="orn">✦</div>
+    <div class="glass">
+      <div class="gimg" role="img" aria-label="زجاج معشّق بزهور الماغنوليا"></div>
+      <div>
+        <h3>درجات الطبيعة</h3>
+        <p>نتمنى اختيار ألوان هادئة من درجات الزيتوني والعاجي والشامبين.</p>
+        <div class="sw"><i style="background:#3f4a2e"></i><i style="background:#7d8a68"></i><i style="background:#e9e1cf"></i><i style="background:#c8ad7f"></i></div>
+        <p>يُرجى تجنّب اللون الأبيض.</p>
+      </div>
+    </div>
+    <ul class="notes">
+      <li>نعتذر عن عدم اصطحاب الأطفال.</li>
+      <li>يُمنع التصوير داخل القاعة احتراماً لخصوصية الحضور.</li>
+      <li>الدعوة شخصية ولا يُسمح بالدخول إلا بها.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ RSVP ============ -->
+<style>
+.rsvp{background:#f8f3f0 url(img/flowers.jpg) bottom center/100% auto no-repeat;padding-bottom:clamp(180px,48vw,340px)}
+form{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px clamp(16px,5vw,30px);text-align:start;display:grid;gap:16px;box-shadow:0 30px 50px -30px rgba(40,45,25,.45);transform:perspective(900px) rotateX(4deg)}
+label{font-size:15px;font-weight:500;display:grid;gap:6px}
+input,select{font:16px "IBM Plex Sans Arabic",sans-serif;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible{outline:2px solid var(--sage);outline-offset:1px}
+.att{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.att input{position:absolute;opacity:0}.att span{display:grid;place-items:center;min-height:48px;border-radius:10px;border:1px solid var(--line);cursor:pointer;font-weight:400}
+.att input:checked+span{background:var(--olive);color:var(--paper);border-color:var(--olive)}.att input:focus-visible+span{outline:2px solid var(--gold)}
+#done{display:none;text-align:center}#done.on{display:block}
+#done b{font:700 26px Amiri,serif;color:var(--olive);display:block}
+.err{color:#a4473a;font-size:14px;min-height:1em;margin:0}
+</style>
+<section class="band rsvp" id="rsvp">
+  <div class="wrap rv">
+    <h2>تأكيد الحضور</h2>
+    <div class="orn">✦</div>
+    <p style="color:var(--soft);margin-top:-8px">نرجو التأكيد قبل ١٠ جانفي ٢٠٢٧</p>
+    <form id="f" novalidate>
+      <label>الاسم الكريم<input id="nm" autocomplete="name" required></label>
+      <div class="att" role="radiogroup" aria-label="الحضور">
+        <label><input type="radio" name="a" value="yes" checked><span>بإذن الله حاضرة</span></label>
+        <label><input type="radio" name="a" value="no"><span>أعتذر عن الحضور</span></label>
+      </div>
+      <label>عدد الحضور<select id="ct"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <p class="err" id="er"></p>
+      <button class="btn" type="submit">إرسال الرد عبر واتساب</button>
+      <div id="done" aria-live="polite"><b>شكراً لكم</b><p>انفتحت رسالة الرد في واتساب، اضغطي إرسال لإكمال التأكيد.</p></div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<style>
+footer{text-align:center;padding:30px 18px 44px;background:var(--paper);color:var(--soft);font:400 17px Amiri,serif}
+footer b{display:block;font:500 26px "Cormorant Garamond",serif;color:var(--olive);letter-spacing:.08em}
+</style>
+<footer><b>H &amp; N</b>حضوركم يكمّل فرحتنا</footer>
+
+<script>
+{
+/* ---- edit these ---- */
+/* 20:00 Algeria time (UTC+1) */
+const CFG={date:new Date(Date.UTC(2027,0,22,19,0)),whatsapp:"97400000000",couple:"H & N",venue:"قاعة الحفلات L'Olivier، القبة، الجزائر العاصمة — https://maps.app.goo.gl/Y8QCEgeSZi6fbbJLA"};
+
+const intro=document.getElementById('intro');
+const arch=document.getElementById('arch'),tw=arch.parentElement;
+
+document.body.style.overflow='hidden';
+function openEnv(){if(intro.classList.contains('open'))return;
+  window.scrollTo(0,0);intro.classList.add('open');
+  const done=()=>{intro.classList.add('gone');document.body.style.overflow='';reveal()};
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){setTimeout(done,300);return}
+  /* show the hero card in its final place (hidden under the intro) and measure it */
+  const hw=document.querySelector('.hero .tilt');hw.style.transition='none';hw.classList.add('in');void hw.offsetWidth;
+  const A=arch.getBoundingClientRect();
+  hw.style.visibility='hidden';document.querySelectorAll('.hero .sample,.hero .scrolld').forEach(x=>x.style.visibility='hidden');
+  const fly=arch.cloneNode(true);fly.removeAttribute('id');fly.classList.add('fly');
+  Object.assign(fly.style,{left:A.left+'px',top:A.top+'px',width:A.width+'px',height:A.height+'px',transform:'none'});
+  const E=document.getElementById('env').getBoundingClientRect();
+  const k=E.width*.56/A.width, sl=E.left+E.width*.22-A.left;
+  const yp=E.top+E.height*.62;            /* front pocket line of the open envelope */
+  const start=yp-A.top, end=yp-k*A.height*.72-A.top;
+  const clip=t=>`inset(0 0 ${Math.max(0,A.height-((yp-(A.top+t))/k))}px 0)`;
+  fly.style.transform=`translate(${sl}px,${start}px) scale(${k})`;fly.style.clipPath=clip(start);
+  setTimeout(()=>{document.body.appendChild(fly);
+    const ease='cubic-bezier(.3,.7,.2,1)';
+    const up=fly.animate([{transform:`translate(${sl}px,${start}px) scale(${k})`,clipPath:clip(start)},{transform:`translate(${sl}px,${end}px) scale(${k})`,clipPath:clip(end)}],{duration:1200,easing:ease,fill:'forwards'});
+    up.onfinish=()=>setTimeout(()=>{
+      intro.classList.add('fade');
+      const go=fly.animate([{transform:`translate(${sl}px,${end}px) scale(${k})`,clipPath:'inset(0 0 0 0)'},{transform:'none',clipPath:'inset(0 0 0 0)'}],{duration:1100,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'});
+      go.onfinish=()=>{hw.style.visibility='';document.querySelectorAll('.hero .sample,.hero .scrolld').forEach(x=>x.style.visibility='');done();fly.remove();hw.style.transition=''};
+    },250);
+  },650);
+}
+document.getElementById('env').addEventListener('click',openEnv);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!intro.classList.contains('open'))openEnv()});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+function reveal(){document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
+
+/* 3D tilt of the arch card */
+function tilt(x,y){const r=tw.getBoundingClientRect();const px=(x-r.left)/r.width-.5,py=(y-r.top)/r.height-.5;arch.style.transform=`rotateY(${px*16}deg) rotateX(${-py*14}deg)`}
+tw.addEventListener('pointermove',e=>tilt(e.clientX,e.clientY));
+tw.addEventListener('pointerleave',()=>arch.style.transform='');
+let t0=0;(function idle(t){if(!matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){arch.style.transform=`rotateY(${Math.sin(t/1800)*7}deg) rotateX(${Math.cos(t/2400)*4}deg)`}requestAnimationFrame(idle)})(0);
+
+/* countdown */
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const pad=(n,l=2)=>String(n).padStart(l,'0');
+function tick(){let s=Math.max(0,Math.floor((CFG.date-new Date())/1000));
+  const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+  document.getElementById('cdd').textContent=pad(d,d>99?3:2);document.getElementById('ch').textContent=pad(h);document.getElementById('cm').textContent=pad(m);document.getElementById('cs').textContent=pad(s);
+  if(CFG.date<=new Date())document.getElementById('cmsg').textContent='الليلة ليلة الفرح';}
+tick();setInterval(tick,1000);
+
+/* copy date */
+const cal=document.getElementById('cal');
+cal.addEventListener('click',async()=>{const txt=`حفل زفاف ${CFG.couple} — الجمعة ٢٢ جانفي ٢٠٢٧، ٨:٠٠ مساءً — ${CFG.venue}`;
+  try{await navigator.clipboard.writeText(txt);cal.textContent='تم النسخ ✓'}catch(e){cal.textContent='الجمعة ٢٢/١/٢٠٢٧ · ٨ مساءً'}
+  setTimeout(()=>cal.textContent='نسخ الموعد',2500)});
+
+/* rsvp */
+const f=document.getElementById('f'),nm=document.getElementById('nm'),er=document.getElementById('er');
+f.addEventListener('submit',e=>{e.preventDefault();const n=nm.value.trim();if(!n){er.textContent='فضلاً اكتبي الاسم';nm.focus();return}er.textContent='';
+  const yes=f.a.value==='yes';const c=document.getElementById('ct').value;
+  const msg=yes?`السلام عليكم، أؤكد حضوري لحفل زفاف ${CFG.couple}.\nالاسم: ${n}\nعدد الحضور: ${c}`:`السلام عليكم، ألف مبروك ${CFG.couple}، وأعتذر عن الحضور.\nالاسم: ${n}`;
+  const a=document.createElement('a');a.href=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(msg)}`;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  document.getElementById('done').classList.add('on')});
+}
+</script>
+</body>
+</html>
