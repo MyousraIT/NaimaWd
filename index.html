@@ -67,7 +67,9 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
 .arch .latin{width:min(100%,230px)}
 .cd .date{display:inline-block;font:500 16px/1.7 "IBM Plex Sans Arabic",sans-serif;color:#3f4a2e;border-block:1px solid rgba(154,118,54,.55);padding:6px 22px;margin:-4px 0 24px}
 .c-dua{width:min(90%,290px);margin-top:4px}
-.scrolld{margin-top:22px;font-size:13px;color:var(--soft)}
+.scrolld{display:inline-grid;justify-items:center;gap:2px;margin-top:26px;font:400 17px Amiri,serif;color:#6e5a32;text-decoration:none}
+.scrolld svg{width:26px;height:26px;color:#9a7636;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(9px);opacity:1}}
 .sample{font-size:13px;color:var(--soft);margin-top:8px}
 </style>
 <section class="band hero" id="top">
@@ -84,8 +86,7 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
       <img class="w ltr latin" src="img/names-latin.png" alt="Hassan &amp; Naima" style="--t:1.4s;--d:6.2s">
       <img class="w c-dua" src="img/c-dua.png" alt="جعله الله عقدًا متينًا لا يخيب، وعمرًا هانئًا تمتد فيه المسرات" style="--t:2s;--d:7s">
     </div></div>
-    <p class="sample">برنامج الحفل نموذج يتعدّل حسب العرس</p>
-    <div class="scrolld">↓ مرّري للأسفل</div>
+    <div class="rv"><a class="scrolld fd" href="#countdown" style="--d:8.6s">مرّري للأسفل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/><path d="M6 4l6 6 6-6" opacity=".45"/></svg></a></div>
   </div>
 </section>
 
