@@ -48,29 +48,42 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
 
 <!-- ============ HERO ============ -->
 <style>
-.hero{min-height:100svh;display:grid;place-items:center;padding-block:40px;overflow:hidden}
-.tilt{perspective:1100px;width:min(88vw,420px)}
-.arch{position:relative;aspect-ratio:3/4;transition:transform .4s ease-out;display:grid;place-content:center;padding:14% 12% 10%;color:#2f3624}
+.hero{min-height:100svh;display:grid;place-items:center;padding-block:36px;overflow:hidden}
+.tilt{perspective:1100px;width:min(92vw,420px)}
+.arch{position:relative;transition:transform .4s ease-out;display:grid;justify-items:center;gap:10px;padding:4% 3%;color:#2f3624}
 .arch>*{position:relative}
-.arch .bism{font:400 17px Amiri,serif;color:#5a6440}
-.arch .lead{font:400 16px/1.7 Amiri,serif;color:#3f4a2e;margin:10px 0 2px}
-.mark{margin:6px auto 0;display:grid;justify-items:center}
-.mark{margin-inline:0}
-.mark .latin{width:min(100%,240px);height:auto;margin:-6px auto 4px;filter:drop-shadow(0 1px 1px rgba(90,65,20,.2))}
-.names{display:block;--g:linear-gradient(100deg,#7a5820,#c9a45c 40%,#8f6a2c 65%,#b98f45);font:700 clamp(30px,8.6vw,40px)/2.1 "Noto Nastaliq Urdu",Amiri,serif;margin:6px 0 0;font-size:clamp(28px,8.4vw,36px);padding:0 6px;white-space:nowrap;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px rgba(90,65,20,.25))}
-.names i{font-style:normal;font-size:.8em;margin:0 .15em}
-@keyframes shine{50%{filter:drop-shadow(0 14px 14px rgba(90,65,20,.45)) brightness(1.08)}}
-.arch .date{font:500 15px/1.7 "IBM Plex Sans Arabic",sans-serif;color:#3f4a2e;border-block:1px solid rgba(154,118,54,.55);padding:6px 0;margin-top:10px}
-.scrolld{margin-top:28px;font-size:13px;color:var(--soft)}
+.w{display:block;height:auto;max-width:100%;clip-path:inset(0 0 0 100%);transition:clip-path var(--t,1.4s) cubic-bezier(.45,.05,.55,.95) var(--d,0s);filter:drop-shadow(0 1px 1px rgba(255,252,244,.8))}
+.w.ltr{clip-path:inset(0 100% 0 0)}
+.fd{opacity:0;transform:translateY(6px);transition:opacity .9s ease var(--d,0s),transform .9s ease var(--d,0s)}
+.in .w{clip-path:inset(0 0 0 0)}
+.in .fd{opacity:1;transform:none}
+.c-bism{width:min(78%,260px)}
+.c-ayah{width:min(100%,330px)}
+.arch .lead{font:400 17px/1.7 Amiri,serif;color:#3f4a2e;margin:2px 0 0}
+.pair{display:flex;align-items:center;justify-content:center;gap:6px;direction:rtl}
+.pair img{height:clamp(54px,16vw,72px);width:auto}
+.pair img.c-naima{height:clamp(60px,18vw,80px)}
+.pair i{font:700 26px Amiri,serif;font-style:normal;color:#9a7636}
+.arch .latin{width:min(100%,230px)}
+.arch .date{font:500 15px/1.7 "IBM Plex Sans Arabic",sans-serif;color:#3f4a2e;border-block:1px solid rgba(154,118,54,.55);padding:6px 18px}
+.c-dua{width:min(86%,270px);margin-top:4px}
+.scrolld{margin-top:22px;font-size:13px;color:var(--soft)}
 .sample{font-size:13px;color:var(--soft);margin-top:8px}
 </style>
 <section class="band hero" id="top">
   <div class="wrap">
     <div class="tilt rv"><div class="arch" id="arch">
-      <div class="bism">بسم الله الرحمن الرحيم</div>
-      <div class="lead">بكل حب، نتشرّف بدعوتكم لحضور حفل زفاف</div>
-      <div class="mark"><b class="names">حسان <i>و</i> نعيمة</b><img class="latin" src="img/names-latin.png" alt="Hassan &amp; Naima"></div>
-      <div class="date">الجمعة 22 جانفي 2027<br>الساعة 8:00 مساءً</div>
+      <img class="w c-bism" src="img/c-bism.png" alt="بسم الله الرحمن الرحيم" style="--t:1.5s;--d:.2s">
+      <img class="w c-ayah" src="img/c-ayah.png" alt="ومن آياته أن خلق لكم من أنفسكم أزواجًا لتسكنوا إليها وجعل بينكم مودة ورحمة إن في ذلك لآيات لقوم يتفكرون" style="--t:2.2s;--d:1.4s">
+      <div class="lead fd" style="--d:3.4s">بكل حب، نتشرّف بدعوتكم لحضور حفل زفاف</div>
+      <div class="pair" role="img" aria-label="حسان و نعيمة">
+        <img class="w c-hassan" src="img/c-hassan.png" alt="" style="--t:1.1s;--d:3.9s">
+        <i class="fd" style="--d:5s">و</i>
+        <img class="w c-naima" src="img/c-naima.png" alt="" style="--t:1.1s;--d:5.2s">
+      </div>
+      <img class="w ltr latin" src="img/names-latin.png" alt="Hassan &amp; Naima" style="--t:1.4s;--d:6.2s">
+      <div class="date fd" style="--d:7.3s">الجمعة 22 جانفي 2027<br>الساعة 8:00 مساءً</div>
+      <img class="w c-dua" src="img/c-dua.png" alt="جعله الله عقدًا متينًا لا يخيب، وعمرًا هانئًا تمتد فيه المسرات" style="--t:2s;--d:7.8s">
     </div></div>
     <p class="sample">برنامج الحفل نموذج يتعدّل حسب العرس</p>
     <div class="scrolld">↓ مرّري للأسفل</div>
@@ -221,10 +234,17 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--sage);outline-o
 
 <!-- ============ FOOTER ============ -->
 <style>
-footer{text-align:center;padding:30px 18px 44px;background:rgba(251,249,244,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--soft);font:400 17px Amiri,serif}
-footer b{display:block;font:700 28px/2.1 "Noto Nastaliq Urdu",Amiri,serif;color:var(--olive)}
+footer{text-align:center;padding:40px 18px 48px;background:rgba(251,249,244,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+footer .rv{display:grid;justify-items:center;gap:16px}
+footer .c-mawadda{width:min(70%,230px)}
+footer .pair img{height:46px}footer .pair img.c-naima{height:52px}
+footer .c-hudur{width:min(92%,320px)}
 </style>
-<footer><b>حسان و نعيمة</b>حضوركم يكمّل فرحتنا</footer>
+<footer><div class="rv">
+  <img class="w c-mawadda" src="img/c-mawadda.png" alt="وجعل بينكم مودة ورحمة" style="--t:1.6s;--d:.2s">
+  <div class="pair" role="img" aria-label="حسان و نعيمة"><img class="w" src="img/c-hassan.png" alt="" style="--t:1s;--d:1.6s"><i class="fd" style="--d:2.5s">و</i><img class="w c-naima" src="img/c-naima.png" alt="" style="--t:1s;--d:2.7s"></div>
+  <img class="w c-hudur" src="img/c-hudur.png" alt="وحضوركم يتمّ لنا الفرح والسرور" style="--t:2s;--d:3.6s">
+</div></footer>
 
 <script>
 {
