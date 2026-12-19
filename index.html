@@ -103,7 +103,10 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
 <style>
 .cd{background:transparent;color:var(--ink)}
 .cd h2{color:#3f4a2e}
-.ringsv{display:block;width:min(92%,330px);aspect-ratio:600/414;margin:-44px auto -30px;mix-blend-mode:multiply;background:#fff;pointer-events:none;-webkit-mask:linear-gradient(#000 62%,transparent 92%);mask:linear-gradient(#000 62%,transparent 92%)}
+.ringsw{position:relative;width:min(92%,330px);aspect-ratio:600/414;margin:-44px auto -30px;pointer-events:none}
+.ringsw canvas,.ringsw img{position:absolute;inset:0;width:100%;height:100%}
+.ringsw img{opacity:0;transition:opacity .6s}.ringsw.static img{opacity:1}
+.ringsw video{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0}
 .cd .orn{color:#9a7636}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.5vw,16px);perspective:800px;direction:ltr}
 .tile{padding:4px 2px}
@@ -123,7 +126,11 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
       <div class="tile"><b id="cdd">000</b><span>يوم</span></div>
     </div>
     <p id="cmsg">على أجمل ليلة في عمرنا</p>
-    <video class="ringsv" id="ringsv" muted playsinline preload="auto" poster="img/rings-fall.jpg" aria-label="خاتمين ذهبيين يسقطان"><source src="img/rings-fall.mp4" type="video/mp4"></video>
+    <div class="ringsw" role="img" aria-label="خاتمين ذهبيين يسقطان">
+      <canvas id="ringsc" width="600" height="414"></canvas>
+      <img id="ringsimg" src="img/rings-final.png" alt="">
+      <video id="ringsv" muted playsinline preload="auto"><source src="img/rings-pack.mp4" type="video/mp4"></video>
+    </div>
   </div>
 </section>
 
@@ -285,9 +292,19 @@ bgm.volume=.35;
 function setOn(on){mbtn.classList.toggle('on',on);mbtn.setAttribute('aria-pressed',on);mbtn.setAttribute('aria-label',on?'إيقاف الموسيقى':'تشغيل الموسيقى')}
 function startMusic(){const p=bgm.play();if(p&&p.then)p.then(()=>setOn(true)).catch(()=>setOn(false));setTimeout(()=>mbtn.classList.add('show'),1500)}
 mbtn.addEventListener('click',()=>{if(bgm.paused){bgm.play().then(()=>setOn(true)).catch(()=>{})}else{bgm.pause();setOn(false)}});
-{const rv=document.getElementById('ringsv');let played=false;
- const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!played){played=true;rv.currentTime=0;const p=rv.play();if(p&&p.catch)p.catch(()=>{});ro.disconnect()}}),{threshold:.5});
- ro.observe(rv);}
+{const rv=document.getElementById('ringsv'),cv=document.getElementById('ringsc'),wrap=cv.parentNode,ctx=cv.getContext('2d'),W=600,H=414;
+ const off=document.createElement('canvas');off.width=W*2;off.height=H;const oc=off.getContext('2d',{willReadFrequently:true});
+ const out=ctx.createImageData(W,H);let played=false,raf=0;
+ function draw(){oc.drawImage(rv,0,0,W*2,H);const d=oc.getImageData(0,0,W*2,H).data,o=out.data;
+  for(let y=0;y<H;y++){let i=y*W*8,j=i+W*4,k=y*W*4;for(let x=0;x<W;x++,i+=4,j+=4,k+=4){const a=d[j];if(a<4){o[k+3]=0;continue}const m=255/a;o[k]=Math.min(255,d[i]*m);o[k+1]=Math.min(255,d[i+1]*m);o[k+2]=Math.min(255,d[i+2]*m);o[k+3]=a}}
+  ctx.putImageData(out,0,0)}
+ function loop(){try{draw()}catch(e){rv.pause();fallback();return}if(!rv.paused&&!rv.ended)raf=requestAnimationFrame(loop)}
+ const fallback=()=>{cancelAnimationFrame(raf);ctx.clearRect(0,0,W,H);wrap.classList.add('static')};
+ rv.addEventListener('playing',()=>{raf=requestAnimationFrame(loop)});
+ rv.addEventListener('ended',()=>{cancelAnimationFrame(raf);try{draw()}catch(e){fallback()}});
+ rv.addEventListener('error',fallback,true);
+ const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!played){played=true;rv.currentTime=0;const p=rv.play();if(p&&p.catch)p.catch(fallback);ro.disconnect()}}),{threshold:.5});
+ ro.observe(wrap);}
 document.getElementById('env').addEventListener('click',openEnv);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!intro.classList.contains('open'))openEnv()});
 
