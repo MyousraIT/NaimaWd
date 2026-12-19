@@ -150,11 +150,11 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
 <!-- ============ VENUE ============ -->
 <style>
 .venue{background:transparent}
-.vcard{position:relative;width:min(100%,280px);margin-inline:auto;border-radius:8px;overflow:hidden;background:#fbf9f4 url(img/hall.jpg) center top/100% auto no-repeat;box-shadow:0 40px 60px -30px rgba(40,45,25,.55);transform:perspective(900px) rotateY(-6deg) rotateX(4deg);margin-bottom:26px}
-.vcard::before{content:"";display:block;aspect-ratio:800/994}
-.vcard div{position:relative;padding:16px 18px;background:#fbf9f4;color:#3f4a2e;text-align:center;border-top:1px solid rgba(154,118,54,.5)}
-.vcard h3{color:#8a6526}
-.vcard h3{margin:0;font:700 23px/1.3 Amiri,serif}.vcard p{margin:2px 0 0;font-size:15px;color:#4f5c38}
+.vframe{position:relative;width:min(78%,260px);margin:4px auto 22px;padding:7px;border-radius:150px 150px 10px 10px;background:linear-gradient(135deg,#8a6526,#e6cd8f 30%,#a9823f 55%,#f1dca4 75%,#8f6a2c);box-shadow:0 26px 40px -22px rgba(60,50,25,.55)}
+.vframe::after{content:"";position:absolute;inset:13px;border-radius:142px 142px 5px 5px;border:1px solid rgba(255,244,214,.85);pointer-events:none}
+.vframe img{display:block;width:100%;aspect-ratio:800/994;object-fit:cover;border-radius:143px 143px 4px 4px;border:2px solid #fbf6ea}
+.vname{margin:0;font:700 26px/1.3 Amiri,serif;background:linear-gradient(100deg,#7a5820,#c9a45c 45%,#8f6a2c 70%,#b98f45);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.vaddr{margin:2px 0 22px;font-size:16px;color:#3f4a2e}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:40px;border:1px solid var(--olive);background:var(--olive);color:var(--paper);font:500 16px "IBM Plex Sans Arabic",sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -8px rgba(40,45,25,.5)}.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .btn.ghost{background:transparent;color:var(--olive)}
@@ -164,7 +164,9 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
   <div class="wrap rv">
     <h2>المكان</h2>
     <div class="orn">✦</div>
-    <div class="vcard" role="img" aria-label="واجهة قاعة الحفلات L'Olivier"><div><h3>قاعة الحفلات <span dir="ltr">L'Olivier</span></h3><p>القبة، الجزائر العاصمة</p></div></div>
+    <div class="vframe"><img src="img/hall.jpg" alt="واجهة قاعة الحفلات L'Olivier"></div>
+    <h3 class="vname">قاعة الحفلات <span dir="ltr">L'Olivier</span></h3>
+    <p class="vaddr">القبة، الجزائر العاصمة</p>
     <div class="row">
       <a class="btn" href="https://maps.app.goo.gl/Y8QCEgeSZi6fbbJLA" target="_blank" rel="noopener">فتح الموقع على الخريطة</a>
       <button class="btn ghost" id="cal" type="button">نسخ الموعد</button>
