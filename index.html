@@ -279,7 +279,7 @@ function openEnv(){if(intro.classList.contains('open'))return;
   setTimeout(finish,6000);
 }
 const bgm=document.getElementById('bgm'),mbtn=document.getElementById('mbtn');
-bgm.volume=.55;
+bgm.volume=.35;
 function setOn(on){mbtn.classList.toggle('on',on);mbtn.setAttribute('aria-pressed',on);mbtn.setAttribute('aria-label',on?'إيقاف الموسيقى':'تشغيل الموسيقى')}
 function startMusic(){const p=bgm.play();if(p&&p.then)p.then(()=>setOn(true)).catch(()=>setOn(false));setTimeout(()=>mbtn.classList.add('show'),1500)}
 mbtn.addEventListener('click',()=>{if(bgm.paused){bgm.play().then(()=>setOn(true)).catch(()=>{})}else{bgm.pause();setOn(false)}});
