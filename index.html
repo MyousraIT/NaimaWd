@@ -8,8 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tender, formal, quiet — a Gulf wedding card, few hues, lots of air.
-   IDEA: a pair of lace-embossed doors sealed with gold wax that swing open onto the ceremony drape.
-   PICTURE: full-screen ivory doors with a floral wax seal; behind them a fixed drape photo carries the text.
+   IDEA: an ivory envelope tied with a silk ribbon and wax seal that unties and opens onto the ceremony hall.
+   PICTURE: full-screen film of the envelope opening; behind it a fixed chandelier-hall photo carries the text.
    COLOUR and TYPE: ivory paper, sage/olive, champagne-gold hairlines; Aref Ruqaa for names, Amiri for headings, Plex Arabic body.
    LAYOUT: one narrow centred column like a folded card, each page a full band with its own texture. */
 :root{color-scheme:light;--bg:#f4f1ea;--paper:#fbf9f4;--ink:#2f3624;--soft:#6b725c;--sage:#7d8a68;--olive:#3f4a2e;--gold:#a88b57;--line:#d9d0bd}
@@ -31,25 +31,17 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
 <body>
 <div class="backdrop" aria-hidden="true"></div>
 
-<!-- ============ DOOR INTRO ============ -->
+<!-- ============ ENVELOPE FILM INTRO ============ -->
 <style>
-#intro{position:fixed;top:0;bottom:0;left:50%;width:min(100%,480px);translate:-50% 0;z-index:50;overflow:hidden;perspective:1600px;transition:visibility 0s 2.2s}
-#intro.gone{visibility:hidden}
+#intro{position:fixed;top:0;bottom:0;left:50%;width:min(100%,480px);translate:-50% 0;z-index:50;overflow:hidden;background:#f1ede6;transition:opacity 1s ease,visibility 0s 1s}
+#intro.gone{opacity:0;visibility:hidden}
 .door{all:unset;position:absolute;inset:0;cursor:pointer;display:block}
 .door:focus-visible{outline:2px solid #a88b57;outline-offset:-6px}
-.leaf{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:transform 1.9s cubic-bezier(.55,.05,.25,1),opacity .6s ease 1.4s;backface-visibility:hidden}
-.leaf i{position:absolute;top:0;bottom:0;width:200%;background:#ece6dc url(img/door.jpg) center/cover}
-.leaf.l{left:0;transform-origin:0 50%}.leaf.l i{left:0}
-.leaf.r{right:0;transform-origin:100% 50%}.leaf.r i{right:0}
-.leaf.l::after,.leaf.r::after{content:"";position:absolute;top:0;bottom:0;width:18px;pointer-events:none}
-.leaf.l::after{right:0;background:linear-gradient(90deg,transparent,rgba(80,70,50,.18))}
-.leaf.r::after{left:0;background:linear-gradient(270deg,transparent,rgba(80,70,50,.18))}
-#intro.open .leaf.l{transform:rotateY(-105deg) translateX(-8%);opacity:0}
-#intro.open .leaf.r{transform:rotateY(105deg) translateX(8%);opacity:0}
-#intro.open </style>
+.door video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+</style>
 <div id="intro" role="dialog" aria-label="افتح الدعوة">
   <button class="door" id="env" type="button" aria-label="اضغطي لفتح الدعوة">
-    <span class="leaf l"><i></i></span><span class="leaf r"><i></i></span>
+    <video id="film" muted playsinline preload="auto" poster="img/opening.jpg"><source src="img/opening.mp4" type="video/mp4"></video>
   </button>
 </div>
 
@@ -245,8 +237,12 @@ const arch=document.getElementById('arch'),tw=arch.parentElement;
 document.body.style.overflow='hidden';
 function openEnv(){if(intro.classList.contains('open'))return;
   window.scrollTo(0,0);intro.classList.add('open');
-  setTimeout(reveal,matchMedia('(prefers-reduced-motion:reduce)').matches?0:700);
-  setTimeout(()=>{intro.classList.add('gone');document.body.style.overflow=''},matchMedia('(prefers-reduced-motion:reduce)').matches?100:2100);
+  const film=document.getElementById('film');let ended=false;
+  const finish=()=>{if(ended)return;ended=true;reveal();intro.classList.add('gone');setTimeout(()=>{document.body.style.overflow='';film.pause()},1000)};
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){finish();return}
+  film.addEventListener('ended',finish,{once:true});
+  const p=film.play();if(p&&p.catch)p.catch(finish);
+  setTimeout(finish,6000);
 }
 document.getElementById('env').addEventListener('click',openEnv);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!intro.classList.contains('open'))openEnv()});
