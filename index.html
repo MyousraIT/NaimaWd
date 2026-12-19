@@ -25,11 +25,20 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
 .rv{opacity:0;transform:perspective(900px) rotateX(22deg) translateY(40px);transform-origin:50% 100%;transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 .backdrop{position:fixed;top:0;left:50%;translate:-50% 0;width:min(100%,480px);height:100lvh;z-index:-1;background:#efe9dc url(img/backdrop.jpg) center/cover}
 .backdrop::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(250,247,240,.62)}
+.mbtn{position:fixed;z-index:40;bottom:max(16px,env(safe-area-inset-bottom));left:calc(50% - min(50%,240px) + 14px);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#7a5820;background:rgba(251,248,240,.82);border:1.5px solid #b8975a;box-shadow:0 6px 16px -6px rgba(70,55,25,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .6s}
+.mbtn.show{opacity:1;pointer-events:auto}
+.mbtn svg{width:22px;height:22px}
+.mbtn.on svg{animation:spin 6s linear infinite}
+.mbtn.on .x{display:none}
+.mbtn:focus-visible{outline:2px solid #a88b57;outline-offset:3px}
+@keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
+<audio id="bgm" src="img/music.mp3" loop preload="auto"></audio>
+<button class="mbtn" id="mbtn" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="x" d="M3 3l18 18"/></svg></button>
 
 <!-- ============ ENVELOPE FILM INTRO ============ -->
 <style>
@@ -260,6 +269,7 @@ const arch=document.getElementById('arch'),tw=arch.parentElement;
 
 document.body.style.overflow='hidden';
 function openEnv(){if(intro.classList.contains('open'))return;
+  startMusic();
   window.scrollTo(0,0);intro.classList.add('open');
   const film=document.getElementById('film');let ended=false;
   const finish=()=>{if(ended)return;ended=true;reveal();intro.classList.add('gone');setTimeout(()=>{document.body.style.overflow='';film.pause()},1000)};
@@ -268,6 +278,11 @@ function openEnv(){if(intro.classList.contains('open'))return;
   const p=film.play();if(p&&p.catch)p.catch(finish);
   setTimeout(finish,6000);
 }
+const bgm=document.getElementById('bgm'),mbtn=document.getElementById('mbtn');
+bgm.volume=.55;
+function setOn(on){mbtn.classList.toggle('on',on);mbtn.setAttribute('aria-pressed',on);mbtn.setAttribute('aria-label',on?'إيقاف الموسيقى':'تشغيل الموسيقى')}
+function startMusic(){const p=bgm.play();if(p&&p.then)p.then(()=>setOn(true)).catch(()=>setOn(false));setTimeout(()=>mbtn.classList.add('show'),1500)}
+mbtn.addEventListener('click',()=>{if(bgm.paused){bgm.play().then(()=>setOn(true)).catch(()=>{})}else{bgm.pause();setOn(false)}});
 document.getElementById('env').addEventListener('click',openEnv);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!intro.classList.contains('open'))openEnv()});
 
