@@ -103,10 +103,8 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
 <style>
 .cd{background:transparent;color:var(--ink)}
 .cd h2{color:#3f4a2e}
-.ringsw{position:relative;width:min(92%,330px);aspect-ratio:600/414;margin:-44px auto -30px;pointer-events:none}
-.ringsw canvas,.ringsw img{position:absolute;inset:0;width:100%;height:100%}
-.ringsw img{opacity:0;transition:opacity .6s}.ringsw.static img{opacity:1}
-.ringsw video{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0}
+.ringsw{position:relative;width:min(92%,330px);aspect-ratio:440/304;margin:-44px auto -30px;pointer-events:none}
+.ringsw img{position:absolute;inset:0;width:100%;height:100%}
 .cd .orn{color:#9a7636}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.5vw,16px);perspective:800px;direction:ltr}
 .tile{padding:4px 2px}
@@ -126,11 +124,7 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
       <div class="tile"><b id="cdd">000</b><span>يوم</span></div>
     </div>
     <p id="cmsg">على أجمل ليلة في عمرنا</p>
-    <div class="ringsw" role="img" aria-label="خاتمين ذهبيين يسقطان">
-      <canvas id="ringsc" width="600" height="414"></canvas>
-      <img id="ringsimg" src="img/rings-final.png" alt="">
-      <video id="ringsv" muted playsinline preload="auto"><source src="img/rings-pack.mp4" type="video/mp4"></video>
-    </div>
+    <div class="ringsw"><img id="ringsimg" alt="خاتمين ذهبيين يسقطان" width="440" height="304"></div>
   </div>
 </section>
 
@@ -260,10 +254,10 @@ footer .rv{position:relative;z-index:1}
 .petals{position:absolute;inset:0;pointer-events:none;z-index:0}
 .petal{position:absolute;top:-40px;left:var(--x);width:var(--s);animation:fall var(--t) linear var(--d) infinite;opacity:0}
 .petal i{display:block;animation:sway calc(var(--t)/3) ease-in-out var(--d) infinite alternate}
-.petal svg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 3px rgba(120,85,60,.28))}
+.petal svg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 3px rgba(110,90,60,.22))}
 .petals.on .petal{opacity:1}
 @keyframes fall{0%{transform:translateY(-6vh) rotate(0)}100%{transform:translateY(112svh) rotate(var(--r))}}
-@keyframes sway{0%{transform:translateX(-22px) rotate(-18deg)}100%{transform:translateX(22px) rotate(24deg)}}
+@keyframes sway{0%{transform:translateX(-30px) rotate(-28deg)}100%{transform:translateX(30px) rotate(32deg)}}
 footer .rv{display:grid;justify-items:center;gap:16px}
 footer .c-mawadda{width:min(70%,230px)}
 footer .pair img{height:46px}footer .pair img.c-naima{height:52px}
@@ -300,23 +294,13 @@ bgm.volume=.35;
 function setOn(on){mbtn.classList.toggle('on',on);mbtn.setAttribute('aria-pressed',on);mbtn.setAttribute('aria-label',on?'إيقاف الموسيقى':'تشغيل الموسيقى')}
 function startMusic(){const p=bgm.play();if(p&&p.then)p.then(()=>setOn(true)).catch(()=>setOn(false));setTimeout(()=>mbtn.classList.add('show'),1500)}
 mbtn.addEventListener('click',()=>{if(bgm.paused){bgm.play().then(()=>setOn(true)).catch(()=>{})}else{bgm.pause();setOn(false)}});
-{const rv=document.getElementById('ringsv'),cv=document.getElementById('ringsc'),wrap=cv.parentNode,ctx=cv.getContext('2d'),W=600,H=414;
- const off=document.createElement('canvas');off.width=W*2;off.height=H;const oc=off.getContext('2d',{willReadFrequently:true});
- const out=ctx.createImageData(W,H);let played=false,raf=0;
- function draw(){oc.drawImage(rv,0,0,W*2,H);const d=oc.getImageData(0,0,W*2,H).data,o=out.data;
-  for(let y=0;y<H;y++){let i=y*W*8,j=i+W*4,k=y*W*4;for(let x=0;x<W;x++,i+=4,j+=4,k+=4){const a=d[j];if(a<4){o[k+3]=0;continue}const m=255/a;o[k]=Math.min(255,d[i]*m);o[k+1]=Math.min(255,d[i+1]*m);o[k+2]=Math.min(255,d[i+2]*m);o[k+3]=a}}
-  ctx.putImageData(out,0,0)}
- function loop(){try{draw()}catch(e){rv.pause();fallback();return}if(!rv.paused&&!rv.ended)raf=requestAnimationFrame(loop)}
- const fallback=()=>{cancelAnimationFrame(raf);ctx.clearRect(0,0,W,H);wrap.classList.add('static')};
- rv.addEventListener('playing',()=>{raf=requestAnimationFrame(loop)});
- rv.addEventListener('ended',()=>{cancelAnimationFrame(raf);try{draw()}catch(e){fallback()}});
- rv.addEventListener('error',fallback,true);
- const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!played){played=true;rv.currentTime=0;const p=rv.play();if(p&&p.catch)p.catch(fallback);ro.disconnect()}}),{threshold:.5});
+{const ri=document.getElementById('ringsimg'),wrap=ri.parentNode;
+ const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){ri.src=matchMedia('(prefers-reduced-motion:reduce)').matches?'img/rings-final.png':'img/rings.webp';ro.disconnect()}}),{threshold:.4});
  ro.observe(wrap);}
 {const box=document.getElementById('petals');
- const cols=['#f4d3c9','#ffffff','#f8e1d8','#e9cdb8','#fdf3ec','#ecd6b0'];
- const svg=c=>`<svg viewBox="0 0 20 28"><path d="M10 1C4 7 2 14 5 21c2 4 8 5 10 1 4-7 1-15-5-21z" fill="${c}"/><path d="M10 3c-1 7-1 13 1 21" stroke="rgba(180,150,110,.35)" stroke-width=".7" fill="none"/></svg>`;
- let html='';for(let i=0;i<26;i++){const s=13+Math.random()*13,t=9+Math.random()*7;html+=`<span class="petal" style="--x:${(Math.random()*100).toFixed(1)}%;--s:${s.toFixed(0)}px;--t:${t.toFixed(1)}s;--d:${(-Math.random()*t).toFixed(1)}s;--r:${(Math.random()>.5?1:-1)*(200+Math.random()*340)|0}deg"><i>${svg(cols[i%cols.length])}</i></span>`}
+ const tones=[['#ffffff','#efe6da'],['#fffaf3','#e8dccb'],['#fdf7f2','#eadbd2']];
+ const svg=(t,k)=>`<svg viewBox="0 0 24 64"><defs><linearGradient id="fg${k}" x1="0" x2="1"><stop offset="0" stop-color="${t[1]}"/><stop offset=".5" stop-color="${t[0]}"/><stop offset="1" stop-color="${t[1]}"/></linearGradient></defs><path d="M12 2C5 12 3 26 5 40c1 7 4 12 7 14 3-2 6-7 7-14 2-14 0-28-7-38z" fill="url(#fg${k})" opacity=".92"/><path d="M5 30l-2 3M4 38l-2 2M19 27l2 3M20 36l2 2" stroke="${t[0]}" stroke-width="1" stroke-linecap="round"/><path d="M12 4c.6 18 .4 36-.6 58" stroke="rgba(170,140,100,.55)" stroke-width=".8" fill="none" stroke-linecap="round"/><path d="M12 14l-5 5M12 22l-6 6M12 30l-6 6M12 38l-5 5M12 14l5 5M12 22l6 6M12 30l6 6M12 38l5 5" stroke="rgba(190,165,130,.28)" stroke-width=".5"/></svg>`;
+ let html='';for(let i=0;i<16;i++){const s=16+Math.random()*16,t=14+Math.random()*9;html+=`<span class="petal" style="--x:${(Math.random()*96).toFixed(1)}%;--s:${s.toFixed(0)}px;--t:${t.toFixed(1)}s;--d:${(-Math.random()*t).toFixed(1)}s;--r:${(Math.random()>.5?1:-1)*(40+Math.random()*80)|0}deg"><i>${svg(tones[i%3],i)}</i></span>`}
  box.innerHTML=html;
  const po=new IntersectionObserver(es=>es.forEach(x=>box.classList.toggle('on',x.isIntersecting)),{threshold:.15});po.observe(box.parentNode);}
 document.getElementById('env').addEventListener('click',openEnv);
