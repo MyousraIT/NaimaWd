@@ -255,13 +255,21 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--sage);outline-o
 
 <!-- ============ FOOTER ============ -->
 <style>
-footer{text-align:center;padding:40px 18px 48px;background:rgba(251,249,244,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+footer{position:relative;overflow:hidden;min-height:100svh;display:grid;place-items:center;text-align:center;padding:48px 18px;text-shadow:0 0 10px rgba(252,250,245,.95)}
+footer .rv{position:relative;z-index:1}
+.petals{position:absolute;inset:0;pointer-events:none;z-index:0}
+.petal{position:absolute;top:-40px;left:var(--x);width:var(--s);animation:fall var(--t) linear var(--d) infinite;opacity:0}
+.petal i{display:block;animation:sway calc(var(--t)/3) ease-in-out var(--d) infinite alternate}
+.petal svg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 3px rgba(120,85,60,.28))}
+.petals.on .petal{opacity:1}
+@keyframes fall{0%{transform:translateY(-6vh) rotate(0)}100%{transform:translateY(112svh) rotate(var(--r))}}
+@keyframes sway{0%{transform:translateX(-22px) rotate(-18deg)}100%{transform:translateX(22px) rotate(24deg)}}
 footer .rv{display:grid;justify-items:center;gap:16px}
 footer .c-mawadda{width:min(70%,230px)}
 footer .pair img{height:46px}footer .pair img.c-naima{height:52px}
 footer .c-hudur{width:min(92%,320px)}
 </style>
-<footer><div class="rv">
+<footer><div class="petals" id="petals" aria-hidden="true"></div><div class="rv">
   <img class="w c-mawadda" src="img/c-mawadda.png" alt="وجعل بينكم مودة ورحمة" style="--t:1.6s;--d:.2s">
   <div class="pair" role="img" aria-label="حسان و نعيمة"><img class="w" src="img/c-hassan.png" alt="" style="--t:1s;--d:1.6s"><i class="fd" style="--d:2.5s">و</i><img class="w c-naima" src="img/c-naima.png" alt="" style="--t:1s;--d:2.7s"></div>
   <img class="w c-hudur" src="img/c-hudur.png" alt="وحضوركم يتمّ لنا الفرح والسرور" style="--t:2s;--d:3.6s">
@@ -305,6 +313,12 @@ mbtn.addEventListener('click',()=>{if(bgm.paused){bgm.play().then(()=>setOn(true
  rv.addEventListener('error',fallback,true);
  const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!played){played=true;rv.currentTime=0;const p=rv.play();if(p&&p.catch)p.catch(fallback);ro.disconnect()}}),{threshold:.5});
  ro.observe(wrap);}
+{const box=document.getElementById('petals');
+ const cols=['#f4d3c9','#ffffff','#f8e1d8','#e9cdb8','#fdf3ec','#ecd6b0'];
+ const svg=c=>`<svg viewBox="0 0 20 28"><path d="M10 1C4 7 2 14 5 21c2 4 8 5 10 1 4-7 1-15-5-21z" fill="${c}"/><path d="M10 3c-1 7-1 13 1 21" stroke="rgba(180,150,110,.35)" stroke-width=".7" fill="none"/></svg>`;
+ let html='';for(let i=0;i<26;i++){const s=13+Math.random()*13,t=9+Math.random()*7;html+=`<span class="petal" style="--x:${(Math.random()*100).toFixed(1)}%;--s:${s.toFixed(0)}px;--t:${t.toFixed(1)}s;--d:${(-Math.random()*t).toFixed(1)}s;--r:${(Math.random()>.5?1:-1)*(200+Math.random()*340)|0}deg"><i>${svg(cols[i%cols.length])}</i></span>`}
+ box.innerHTML=html;
+ const po=new IntersectionObserver(es=>es.forEach(x=>box.classList.toggle('on',x.isIntersecting)),{threshold:.15});po.observe(box.parentNode);}
 document.getElementById('env').addEventListener('click',openEnv);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!intro.classList.contains('open'))openEnv()});
 
