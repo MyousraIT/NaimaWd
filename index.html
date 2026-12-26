@@ -103,7 +103,7 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
 <style>
 .cd{background:transparent;color:var(--ink)}
 .cd h2{color:#3f4a2e}
-.ringsw{position:relative;width:min(92%,330px);aspect-ratio:440/304;margin:-44px auto -30px;pointer-events:none}
+.ringsw{position:relative;width:min(92%,330px);aspect-ratio:440/304;margin:-48px auto -30px;pointer-events:none}
 .ringsw img{position:absolute;inset:0;width:100%;height:100%}
 .cd .orn{color:#9a7636}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.5vw,16px);perspective:800px;direction:ltr}
@@ -123,7 +123,6 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
       <div class="tile"><b id="ch">00</b><span>ساعة</span></div>
       <div class="tile"><b id="cdd">000</b><span>يوم</span></div>
     </div>
-    <p id="cmsg">على أجمل ليلة في عمرنا</p>
     <div class="ringsw"><img id="ringsimg" alt="خاتمين ذهبيين يسقطان" width="440" height="304"></div>
   </div>
 </section>
@@ -299,7 +298,7 @@ const pad=(n,l=2)=>String(n).padStart(l,'0');
 function tick(){let s=Math.max(0,Math.floor((CFG.date-new Date())/1000));
   const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
   document.getElementById('cdd').textContent=pad(d,d>99?3:2);document.getElementById('ch').textContent=pad(h);document.getElementById('cm').textContent=pad(m);document.getElementById('cs').textContent=pad(s);
-  if(CFG.date<=new Date())document.getElementById('cmsg').textContent='الليلة ليلة الفرح';}
+  }
 tick();setInterval(tick,1000);
 
 /* copy date */
