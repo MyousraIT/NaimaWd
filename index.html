@@ -235,14 +235,21 @@ footer .rv{position:relative;z-index:1}
 footer .rv{display:grid;justify-items:center;gap:16px}
 footer .c-mawadda{width:min(70%,230px)}
 footer .pair img{height:46px}footer .pair img.c-naima{height:52px}
-footer .fam{margin:4px 0 -4px;font:400 20px/1.8 Amiri,serif;color:#3f4a2e}
-footer .fam b{font-weight:700;color:#7a5820}
+footer .famw{display:grid;justify-items:center;gap:0}
+footer .fam{margin:0;font:400 19px/1.7 Amiri,serif;color:#3f4a2e}
+footer .famn{margin:-2px 0 2px;display:flex;align-items:center;gap:10px;font:700 clamp(26px,8vw,34px)/2.1 "Noto Nastaliq Urdu",Amiri,serif;white-space:nowrap;background:linear-gradient(100deg,#7a5820,#c9a45c 40%,#8f6a2c 65%,#b98f45);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 6px rgba(252,250,245,.9))}
+footer .famn i{font-style:normal;font-size:.75em;margin:0 .1em}
+footer .famn .fl{position:relative;display:inline-block;width:30px;height:1px;background:linear-gradient(90deg,transparent,#a88b57)}
+footer .famn .fl::after{content:"";position:absolute;right:-3px;top:-3px;width:6px;height:6px;background:#a88b57;transform:rotate(45deg)}
+footer .famn .fl.r{transform:scaleX(-1)}
 footer .c-hudur{width:min(92%,320px)}
 </style>
 <footer><div class="petals" id="petals" aria-hidden="true"></div><div class="rv">
   <img class="w c-mawadda" src="img/c-mawadda.png" alt="وجعل بينكم مودة ورحمة" style="--t:1.6s;--d:.2s">
-  <p class="fam fd" style="--d:1.4s">تتشرف عائلتا <b>علي السماعيل</b> و<b>وارد</b><br>بدعوتكم لحضور زفاف نجليهما</p>
-  <div class="pair" role="img" aria-label="حسان و نعيمة"><img class="w" src="img/c-hassan.png" alt="" style="--t:1s;--d:2.2s"><i class="fd" style="--d:3.1s">و</i><img class="w c-naima" src="img/c-naima.png" alt="" style="--t:1s;--d:3.3s"></div>
+  <div class="famw"><p class="fam fd" style="--d:1.3s">تتشرف عائلتا</p>
+  <p class="famn fd" style="--d:1.6s"><span class="fl" aria-hidden="true"></span>علي السماعيل <i>و</i> وارد<span class="fl r" aria-hidden="true"></span></p>
+  <p class="fam fd" style="--d:1.9s">بدعوتكم لحضور زفاف نجليهما</p></div>
+  <div class="pair" role="img" aria-label="حسان و نعيمة"><img class="w" src="img/c-hassan.png" alt="" style="--t:1s;--d:2.4s"><i class="fd" style="--d:3.3s">و</i><img class="w c-naima" src="img/c-naima.png" alt="" style="--t:1s;--d:3.3s"></div>
   <img class="w c-hudur" src="img/c-hudur.png" alt="وحضوركم يتمّ لنا الفرح والسرور" style="--t:2s;--d:4.3s">
 </div></footer>
 
