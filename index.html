@@ -114,9 +114,9 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
 </style>
 <section class="band cd" id="countdown">
   <div class="wrap rv">
-    <h2>العدّ التنازلي</h2>
+    <h2>موعد الزفاف</h2>
     <div class="orn">✦</div>
-    <div class="date">الجمعة 22 جانفي 2027<br>الساعة 8:00 مساءً</div>
+    <div class="date">الجمعة 22 جانفي 2027<br>الساعة 4:00 مساءً</div>
     <div class="tiles" id="tiles">
       <div class="tile"><b id="cs">00</b><span>ثانية</span></div>
       <div class="tile"><b id="cm">00</b><span>دقيقة</span></div>
@@ -125,37 +125,6 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
     </div>
     <p id="cmsg">على أجمل ليلة في عمرنا</p>
     <div class="ringsw"><img id="ringsimg" alt="خاتمين ذهبيين يسقطان" width="440" height="304"></div>
-  </div>
-</section>
-
-<!-- ============ PROGRAM ============ -->
-<style>
-.prog{background:transparent}
-.prog h2{color:#3f4a2e}
-.prog .tl time{color:#8a6526;font-weight:500}
-.prog .tl h3{color:#3f4a2e}
-.prog .tl p{color:#4f5c38}
-.prog .tl i{border-color:#a88b57;background:#fbf9f4}
-.prog .tl::before{background:#a88b57;opacity:.6}
-.prog .tl::before{display:none}
-.tl{list-style:none;margin:0;padding:0;text-align:start;position:relative}
-.tl::before{content:"";position:absolute;inset-block:10px;inset-inline-start:94px;width:1px;background:var(--gold);opacity:.5}
-.tl li{display:grid;grid-template-columns:82px 24px 1fr;gap:0;align-items:start;padding:12px 0}
-.tl time{font:500 22px/1.3 "Cormorant Garamond",serif;color:var(--olive);white-space:nowrap;text-align:end;padding-inline-end:10px;direction:ltr}
-.tl i{width:11px;height:11px;margin:9px auto 0;border-radius:50%;background:var(--paper);border:2px solid var(--sage);position:relative}
-.tl h3{margin:0;font:700 20px/1.4 Amiri,serif;color:var(--ink)}.tl p{margin:0;color:var(--soft);font-size:15px}
-</style>
-<section class="band prog" id="program">
-  <div class="wrap rv">
-    <h2>برنامج الحفل</h2>
-    <div class="orn">✦</div>
-    <ol class="tl">
-      <li><time>8:00 PM</time><i></i><div><h3>استقبال الضيوف</h3><p>القهوة العربية والتمر والبخور على الوصول.</p></div></li>
-      <li><time>9:30 PM</time><i></i><div><h3>الزفّة</h3><p>دخول العروس على الكوشة.</p></div></li>
-      <li><time>10:00 PM</time><i></i><div><h3>دخول المعرس</h3><p>تبريكات ولحظات التصوير العائلي.</p></div></li>
-      <li><time>10:45 PM</time><i></i><div><h3>العشاء</h3><p>يُقدَّم في القاعة الرئيسية.</p></div></li>
-      <li><time>12:00 AM</time><i></i><div><h3>قطع الكيك والختام</h3><p>شاكرين حضوركم ومشاركتكم فرحتنا.</p></div></li>
-    </ol>
   </div>
 </section>
 
@@ -212,6 +181,11 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
       <h3>ممنوع اصطحاب الأطفال</h3>
       <p>نرجو حضوركم دون اصطحاب الأطفال، مع خالص محبتنا وتقديرنا لتفهمكم.</p>
     </div>
+    <div class="rule">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="30" opacity=".55"/><circle cx="26" cy="24" r="5"/><path d="M17 43c0-5.5 4-9.5 9-9.5s9 4 9 9.5"/><circle cx="40" cy="26" r="4"/><path d="M36 35c1-.4 2.6-.8 4-.8 4.4 0 8 3.4 8 8.3"/><path d="M17 47L47 17"/></svg>
+      <h3>ممنوع اصطحاب ضيف</h3>
+      <p>الدعوة خاصة بأصحابها، نرجو عدم جلب ضيوف معكم.</p>
+    </div>
   </div>
 </section>
 
@@ -261,19 +235,22 @@ footer .rv{position:relative;z-index:1}
 footer .rv{display:grid;justify-items:center;gap:16px}
 footer .c-mawadda{width:min(70%,230px)}
 footer .pair img{height:46px}footer .pair img.c-naima{height:52px}
+footer .fam{margin:4px 0 -4px;font:400 20px/1.8 Amiri,serif;color:#3f4a2e}
+footer .fam b{font-weight:700;color:#7a5820}
 footer .c-hudur{width:min(92%,320px)}
 </style>
 <footer><div class="petals" id="petals" aria-hidden="true"></div><div class="rv">
   <img class="w c-mawadda" src="img/c-mawadda.png" alt="وجعل بينكم مودة ورحمة" style="--t:1.6s;--d:.2s">
-  <div class="pair" role="img" aria-label="حسان و نعيمة"><img class="w" src="img/c-hassan.png" alt="" style="--t:1s;--d:1.6s"><i class="fd" style="--d:2.5s">و</i><img class="w c-naima" src="img/c-naima.png" alt="" style="--t:1s;--d:2.7s"></div>
-  <img class="w c-hudur" src="img/c-hudur.png" alt="وحضوركم يتمّ لنا الفرح والسرور" style="--t:2s;--d:3.6s">
+  <p class="fam fd" style="--d:1.4s">تتشرف عائلتا <b>علي السماعيل</b> و<b>وارد</b><br>بدعوتكم لحضور زفاف نجليهما</p>
+  <div class="pair" role="img" aria-label="حسان و نعيمة"><img class="w" src="img/c-hassan.png" alt="" style="--t:1s;--d:2.2s"><i class="fd" style="--d:3.1s">و</i><img class="w c-naima" src="img/c-naima.png" alt="" style="--t:1s;--d:3.3s"></div>
+  <img class="w c-hudur" src="img/c-hudur.png" alt="وحضوركم يتمّ لنا الفرح والسرور" style="--t:2s;--d:4.3s">
 </div></footer>
 
 <script>
 {
 /* ---- edit these ---- */
-/* 20:00 Algeria time (UTC+1) */
-const CFG={date:new Date(Date.UTC(2027,0,22,19,0)),whatsapp:"213557782170",couple:"حسان و نعيمة",venue:"قاعة الحفلات L'Olivier، القبة، الجزائر العاصمة — https://maps.app.goo.gl/Y8QCEgeSZi6fbbJLA"};
+/* 16:00 Algeria time (UTC+1) */
+const CFG={date:new Date(Date.UTC(2027,0,22,15,0)),whatsapp:"213557782170",couple:"حسان و نعيمة",venue:"قاعة الحفلات L'Olivier، القبة، الجزائر العاصمة — https://maps.app.goo.gl/Y8QCEgeSZi6fbbJLA"};
 
 const intro=document.getElementById('intro');
 const arch=document.getElementById('arch'),tw=arch.parentElement;
@@ -327,8 +304,8 @@ tick();setInterval(tick,1000);
 
 /* copy date */
 const cal=document.getElementById('cal');
-cal.addEventListener('click',async()=>{const txt=`حفل زفاف ${CFG.couple} — الجمعة 22 جانفي 2027، 8:00 مساءً — ${CFG.venue}`;
-  try{await navigator.clipboard.writeText(txt);cal.textContent='تم النسخ ✓'}catch(e){cal.textContent='الجمعة 22/1/2027 · 8 مساءً'}
+cal.addEventListener('click',async()=>{const txt=`حفل زفاف ${CFG.couple} — الجمعة 22 جانفي 2027، 4:00 مساءً — ${CFG.venue}`;
+  try{await navigator.clipboard.writeText(txt);cal.textContent='تم النسخ ✓'}catch(e){cal.textContent='الجمعة 22/1/2027 · 4 مساءً'}
   setTimeout(()=>cal.textContent='نسخ الموعد',2500)});
 
 /* rsvp */
