@@ -103,8 +103,9 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
 <style>
 .cd{background:transparent;color:var(--ink)}
 .cd h2{color:#3f4a2e}
-.ringsw{position:relative;width:min(92%,330px);aspect-ratio:440/304;margin:-48px auto -30px;pointer-events:none}
-.ringsw img{position:absolute;inset:0;width:100%;height:100%}
+.rframe{position:relative;width:min(88%,330px);margin:30px auto 0;padding:6px;border-radius:20px;background:linear-gradient(135deg,#8a6526,#e6cd8f 30%,#a9823f 55%,#f1dca4 75%,#8f6a2c);box-shadow:0 26px 40px -22px rgba(60,50,25,.55)}
+.rframe::after{content:"";position:absolute;inset:12px;border-radius:12px;border:1px solid rgba(255,244,214,.75);pointer-events:none}
+.rframe video{display:block;width:100%;aspect-ratio:720/482;object-fit:cover;border-radius:15px;background:#2f302c}
 .cd .orn{color:#9a7636}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.5vw,16px);perspective:800px;direction:ltr}
 .tile{padding:4px 2px}
@@ -123,7 +124,7 @@ h2{font:700 clamp(30px,6vw,42px)/1.15 Amiri,serif;margin:0 0 6px;color:var(--oli
       <div class="tile"><b id="ch">00</b><span>ساعة</span></div>
       <div class="tile"><b id="cdd">000</b><span>يوم</span></div>
     </div>
-    <div class="ringsw"><img id="ringsimg" alt="خاتمين ذهبيين يسقطان" width="440" height="304"></div>
+    <div class="rframe"><video id="ringsv" muted playsinline preload="auto" poster="img/rings-orig.jpg" aria-label="خاتمين ذهبيين يسقطان"><source src="img/rings-orig.mp4" type="video/mp4"></video></div>
   </div>
 </section>
 
@@ -270,9 +271,9 @@ bgm.volume=.35;
 function setOn(on){mbtn.classList.toggle('on',on);mbtn.setAttribute('aria-pressed',on);mbtn.setAttribute('aria-label',on?'إيقاف الموسيقى':'تشغيل الموسيقى')}
 function startMusic(){const p=bgm.play();if(p&&p.then)p.then(()=>setOn(true)).catch(()=>setOn(false));setTimeout(()=>mbtn.classList.add('show'),1500)}
 mbtn.addEventListener('click',()=>{if(bgm.paused){bgm.play().then(()=>setOn(true)).catch(()=>{})}else{bgm.pause();setOn(false)}});
-{const ri=document.getElementById('ringsimg'),wrap=ri.parentNode;
- const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){ri.src=matchMedia('(prefers-reduced-motion:reduce)').matches?'img/rings-final.png':'img/rings.webp';ro.disconnect()}}),{threshold:.4});
- ro.observe(wrap);}
+{const rv=document.getElementById('ringsv');
+ const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){rv.currentTime=0;const p=rv.play();if(p&&p.catch)p.catch(()=>{});ro.disconnect()}}),{threshold:.5});
+ ro.observe(rv);}
 {const box=document.getElementById('petals');
  const tones=[['#ffffff','#efe6da'],['#fffaf3','#e8dccb'],['#fdf7f2','#eadbd2']];
  const svg=(t,k)=>`<svg viewBox="0 0 24 64"><defs><linearGradient id="fg${k}" x1="0" x2="1"><stop offset="0" stop-color="${t[1]}"/><stop offset=".5" stop-color="${t[0]}"/><stop offset="1" stop-color="${t[1]}"/></linearGradient></defs><path d="M12 2C5 12 3 26 5 40c1 7 4 12 7 14 3-2 6-7 7-14 2-14 0-28-7-38z" fill="url(#fg${k})" opacity=".92"/><path d="M5 30l-2 3M4 38l-2 2M19 27l2 3M20 36l2 2" stroke="${t[0]}" stroke-width="1" stroke-linecap="round"/><path d="M12 4c.6 18 .4 36-.6 58" stroke="rgba(170,140,100,.55)" stroke-width=".8" fill="none" stroke-linecap="round"/><path d="M12 14l-5 5M12 22l-6 6M12 30l-6 6M12 38l-5 5M12 14l5 5M12 22l6 6M12 30l6 6M12 38l5 5" stroke="rgba(190,165,130,.28)" stroke-width=".5"/></svg>`;
